@@ -1,0 +1,110 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{antoniof_dynamicprogramming_algorithms}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=4cce588a2a3bbd35e48599874549dac9}{%
+           family={F.},
+           familyi={F\bibinitperiod},
+           given={Antonio},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4cce588a2a3bbd35e48599874549dac9}
+      \strng{fullhash}{4cce588a2a3bbd35e48599874549dac9}
+      \strng{bibnamehash}{4cce588a2a3bbd35e48599874549dac9}
+      \strng{authorbibnamehash}{4cce588a2a3bbd35e48599874549dac9}
+      \strng{authornamehash}{4cce588a2a3bbd35e48599874549dac9}
+      \strng{authorfullhash}{4cce588a2a3bbd35e48599874549dac9}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labeldatesource}{nodate}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf}}
+      \field{title}{Algorithms – Dynamic Programming}
+    \endentry
+    \entry{shivaram_cs747_l09}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d5a8e608f744dc333340fb3ffc2fd2e5}{%
+           family={Kalyanakrishnan},
+           familyi={K\bibinitperiod},
+           given={Shivaram},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{fullhash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{bibnamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{authorbibnamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{authornamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{authorfullhash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.cse.iitb.ac.in/~shivaram/teaching/cs747-a2025/lectures/cs747a2022l09.pdf}}
+      \field{note}{Accessed: 2025-09-30}
+      \field{title}{Lecture 9: Reinforcement Learning / Dynamic Programming (CS747)}
+      \field{year}{2022}
+    \endentry
+    \entry{MukherjeeKalyanakrishnan2025}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=6dd001d36cc7f8d928f9776a83634338}{%
+           family={Mukherjee},
+           familyi={M\bibinitperiod},
+           given={Dibyangshu},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d5a8e608f744dc333340fb3ffc2fd2e5}{%
+           family={Kalyanakrishnan},
+           familyi={K\bibinitperiod},
+           given={Shivaram},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6719ca69c97a75c80b14e9a9c7169b04}
+      \strng{fullhash}{6719ca69c97a75c80b14e9a9c7169b04}
+      \strng{bibnamehash}{6719ca69c97a75c80b14e9a9c7169b04}
+      \strng{authorbibnamehash}{6719ca69c97a75c80b14e9a9c7169b04}
+      \strng{authornamehash}{6719ca69c97a75c80b14e9a9c7169b04}
+      \strng{authorfullhash}{6719ca69c97a75c80b14e9a9c7169b04}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Howard’s Policy Iteration is Subexponential for Deterministic Markov Decision Problems with Rewards of Fixed Bit-size and Arbitrary Discount Factor}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://arxiv.org/pdf/2505.00795
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/pdf/2505.00795
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

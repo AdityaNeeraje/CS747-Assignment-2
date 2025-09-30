@@ -1,0 +1,5 @@
+https://arxiv.org/pdf/2505.00795, Howard’s Policy Iteration is Subexponential for Deterministic Markov Decision Problems with Rewards of Fixed Bit-size and Arbitrary Discount Factor
+https://gwern.net/doc/statistics/decision/1960-howard-dynamicprogrammingmarkovprocesses.pdf, Dynamic Programming and Markov Processes for Algorithm 4.2
+https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf, Algorithms – Dynamic Programming
+Class Lecture slides, particularly Lecture 9
+ChatGPT for trying to find if there was a stable scipy function for sparse linear equations. Did not ultimately use this. ChatGPT was also used to figure out what argument to pass to PuLP to prevent output from being printed to stdout (which was interfering with the autograder)

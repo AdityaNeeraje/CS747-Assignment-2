@@ -3,7 +3,6 @@ import argparse
 import pulp as pl
 import numpy as np
 from collections import defaultdict
-from queue import Queue
 
 parser=argparse.ArgumentParser()
 NUM_CARDS=13
@@ -28,6 +27,7 @@ def gray_code_on_the_fly(threshold, M=3, dict=None):
     yield state
     
     q = [state]
+    # q.put(state)
     while q:
         state = q.pop()
         # print(state.full_val, state.numeric_val, state.sum)
@@ -41,20 +41,6 @@ def gray_code_on_the_fly(threshold, M=3, dict=None):
                     # assert to_return.numeric_val==sum(place_values[j]*to_return.full_val[j] for j in range(NUM_CARDS))
                     q.append(to_return)
                     yield to_return
-        # for i in range(K):
-        #     new_val = state[i] + direction[i]
-        #     if 0 <= new_val < M:
-        #         old_val = state[i]
-        #         state[i] = new_val
-                
-        #         number += (new_val - old_val) * place_values[i]
-                
-        #         yield (state[:], number, old_val, new_val, i)
-        #         break
-        #     else:
-        #         direction[i] *= -1
-        # else:
-        #     return
 
 class Encoder():
     def __init__(self, game_config):

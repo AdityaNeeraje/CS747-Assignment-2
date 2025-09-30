@@ -1,0 +1,126 @@
+\documentclass{article}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[includefoot,bottom=12pt]{geometry}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{bbm}
+\usepackage{tikz}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codeblue}{rgb}{0.25,0.5,0.75}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codered}{rgb}{0.75,0.25,0.25}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{white},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codered},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mystyle}
+
+
+\geometry{left=1.25in}
+
+\pagestyle{fancy}
+% \fancyhead{}
+% \fancyfoot{}
+
+\makeatletter
+\newcommand*{\centernot}{%
+  \mathpalette\@centernot
+}
+\def\@centernot#1#2{%
+  \mathrel{%
+    \rlap{%
+      \settowidth\dimen@{$\m@th#1{#2}$}%
+      \kern.5\dimen@
+      \settowidth\dimen@{$\m@th#1=$}%
+      \kern-.5\dimen@
+      $\m@th#1\not$%
+    }%
+    {#2}%
+  }%
+}
+\makeatother
+
+\newcommand{\independent}{\perp\mkern-9.5mu\perp}
+\newcommand{\notindependent}{\centernot{\independent}}
+
+\fancyhead[R]{23B0940}
+\fancyhead[L]{\leftmark}
+
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\title{Intelligent and Learning Agents Assignment-2}
+
+\author{Aditya Neeraje\\23B0940}
+\addbibresource{references.bib}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\pagenumbering{gobble}
+
+\pagenumbering{arabic}
+\section{Task 1}
+I choose to use a default policy of using Linear Programming to solve the MDP.\\
+First, I parse the input file, to find how many states and actions there are. For Howard Policy Iteration, I referred to the algorithm in section 2.2 of \cite{MukherjeeKalyanakrishnan2025}. For value iteration, and for how to use it for policy improvement, I used the aid of \cite{antoniof_dynamicprogramming_algorithms}. I now needed to decide how to implement the value evaluation function. Both linear programming and value iteration empiricially gave values within $10^{-8}$ of each other (assuming the tolerance of value iteration is set accordingly). Finally, I went with Linear Programming for value evaluation, since it seems fairly robust, fast and memory-efficient.\\
+Tiebreaking is handled by not updating the policy if the new action has the same expected reward as the old action.\\
+For Linear Programming, I use the PuLP library. As explained in the slides in \cite{shivaram_cs747_l09}, I would want to assert that the optimal value function is such that 
+\[
+V(s) \;\geq\; \sum_{s' \in S} T(s,a,s') \left[ R(s,a,s') + \gamma V(s') \right],
+\quad \forall s \in S,\, a \in A
+\]
+and I try to minimize the sum of the values.\\
+Linear Programming is much faster than HPI, and hence it is what I set as the default and plan to use for Task 2.
+\section{Task 2}
+For Task 2, given the constraint that the threshold is upper bounded by 26, note that there are only 2467 states possible in the worst case (when the threshold is 26). Here, I am assuming states do not distinguish between H and D, thus reducing the number of states significantly by merging equivalent states.\\
+To use the fact that so few states ($\le 2467$) are actually possible in any run out of a state space of $3^13=1594323$, I implemented DFS to terminate quickly (i.e the moment the threshold is crossed, one stops considering adding more cards to the hand). Note that I also tried BFS (using Queue from queue), but since I was also using lazy evaluation (using yield), the fact that the worst case amount of memory stored in the stack is much lower in DFS than the amount of memory stored in the queue in BFS, DFS is around half a second faster than BFS (this memory efficiency is perhaps because, at each level, at most 13 nodes are added to the stack, so not more than 13*13 (this is a very loose upper bound) nodes are stored at any time, whereas in BFS, the entire level is stored in the queue, which can be big). DFS/BFS causes the entire encoding+planning+decoding to take \textbf{just 2.5 seconds}, down from 1 minute 44 seconds (for automate with a threshold of 26, implying an MDP with 2467 states).\\ 
+The encoder does the following main tasks: using the lazily-evaluated DFS function above, it generates a list of all valid states (i.e a 13-tuple denoting the number of cards of each type). Action 0 in the encoder's syntax corresponds to picking up a card. For every card in the deck, I add the probability of that card being picked to the probability of transitioning to the resultant state given that action (note that if the card being picked causes you to \textbf{bust, you transition to absorbing state -1}). Action 1 in the encoder's syntax corresponds to stopping, and I add a transition to state -1 with the corresponding reward (taking bonuses into account). For all other actions, a similar procedure as Action 0 is followed, except that one card from one's hand is also dropped.\\  
+Now, in order to convert this encoding to a format the planner can understand, a \textbf{dictionary is created}, mapping the base-3 encoding (not exactly, there are some nuances, but this gives the idea) of the states observed to their index in the output of the DFS code. This creates a deterministic mapping from each valid hand to a number from 0 to the number of valid hands - 1. This deterministic mapping can be reproduced by the decoder code as well, thus ensuring that the states in the planner output can be mapped back to hands.\\
+For planning, I use the default of Linear Programming, for reasons including speed, mentioned above in Task 1.\\
+Regarding what I noticed about the strategies,
+\begin{figure}[H]
+  \begin{center}
+  \includegraphics[width=0.7\textwidth]{interpret_output.png}
+  \end{center}
+\end{figure}
+Given above is a plot mapping the total value in hand to the action chosen, assuming 26 is the threshold. As we can see, until around 12, simply picking a new card is dominant, since you won't cross the threshold and you might get a bonus (in this case, the bonus benefit is 0, so bonuses weren't important, but it is still useful to have an extra option to swap out, etc.). When the sum exceeds 18, stopping is quite common, although swapping out some higher cards is sometimes done, potentially to get a low card like 1 or 2 so that one can pick more cards without crossing the threshold.\\
+\begin{figure}[H]
+  \begin{center}
+  \includegraphics[width=0.7\textwidth]{max_output.png}
+  \end{center}
+\end{figure}
+\begin{figure}[H]
+  \begin{center}
+  \includegraphics[width=0.7\textwidth]{min_output.png}
+  \end{center}
+\end{figure}
+There seems to be a more interesting relationship between the minimum card and the choice of action. If the minimum card exceeds 6, swapping is very common (along with stopping if the total is high enough)
+% Interestingly, I noted that while linear programming and value iteration yielded the same results almost always when the discount was less than 1, in episodic tasks with a discount of 1, linear programming often erred, to the extent that even monotonicity of its values was not guaranteed.
+
+\printbibliography
+\end{document}
