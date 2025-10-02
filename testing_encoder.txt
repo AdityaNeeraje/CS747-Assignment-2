@@ -85428,4 +85428,4 @@ transition 2466 11 2465 0 0.1
 transition 2466 11 2466 0 0.05
 transition 2466 11 0 0 0.3
 mdptype episodic
-discount 1.0
+discount 0.99999999999999999

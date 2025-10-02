@@ -8,7 +8,7 @@ from collections import defaultdict
 parser=argparse.ArgumentParser()
 
 parser.add_argument('--mdp', type=str)
-parser.add_argument('--algorithm', type=str, default="lp")
+parser.add_argument('--algorithm', type=str, default="hpi")
 parser.add_argument('--policy', type=str, default="")
 args=parser.parse_args()
 
@@ -172,7 +172,7 @@ class MDP:
             #             new_policy1[state]=action
             #             break
             # print(new_policy)
-            # print(counter)
+            print(counter)
             counter+=1
             if all(new_policy==old_policy):
                 break
