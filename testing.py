@@ -25,12 +25,22 @@
 #         assert P[val][1]==key
 
 import subprocess
-i=5
+i=2
 
 subprocess.run(["python3", "encoder.py", "--game_config", f"./data/gameconfig/gameconfig_{i}.txt"], stdout=open("testing_encoder.txt", "w"))
 subprocess.run(
     ["python3", "-u", "planner.py", "--mdp", "testing_encoder.txt"],
     stdout=open("planner_output.txt", "w")
 )
-subprocess.run(["python3", "decoder.py", "--value_policy", "planner_output.txt", "--automate", f"./data/gameconfig/gameconfig_{i}.txt"], stdout=open("decoder_output.txt", "w"))
+with open("planner_output.txt", "r") as infile, open("policy_to_use.txt", "w") as outfile:
+    for line in infile:
+        parts = line.strip().split()
+        if len(parts) >= 2:  
+            outfile.write(parts[1] + "\n")
+
+subprocess.run(
+    ["python3", "-u", "planner.py", "--mdp", "testing_encoder.txt", "--policy", "policy_to_use.txt"],
+    stdout=open("planner_output2.txt", "w")
+)
+subprocess.run(["python3", "decoder.py", "--value_policy", "planner_output2.txt", "--automate", f"./data/gameconfig/gameconfig_{i}.txt"], stdout=open("decoder_output.txt", "w"))
 # subprocess.run(["python3", "interpret.py", "--encoder_output", "testing_encoder.txt", "--planner_output", "planner_output.txt", "--testcase", f"./data/gameconfig/gameconfig_{i}.txt"], stdout=open("interpret_output.txt", "w"))

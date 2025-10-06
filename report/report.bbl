@@ -39,8 +39,46 @@
       \field{labeldatesource}{nodate}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf}}
       \field{title}{Algorithms – Dynamic Programming}
+      \verb{urlraw}
+      \verb https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf
+      \endverb
+      \verb{url}
+      \verb https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf
+      \endverb
+    \endentry
+    \entry{shivaram_cs747_l10}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d5a8e608f744dc333340fb3ffc2fd2e5}{%
+           family={Kalyanakrishnan},
+           familyi={K\bibinitperiod},
+           given={Shivaram},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{fullhash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{bibnamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{authorbibnamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{authornamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \strng{authorfullhash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \field{extraname}{1}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Accessed: 2025-10-03}
+      \field{title}{Lecture 10: Reinforcement Learning / Dynamic Programming (CS747)}
+      \field{year}{2022}
+      \verb{urlraw}
+      \verb https://www.cse.iitb.ac.in/~shivaram/teaching/cs747-a2025/lectures/cs747a2022l10.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.cse.iitb.ac.in/~shivaram/teaching/cs747-a2025/lectures/cs747a2022l10.pdf
+      \endverb
     \endentry
     \entry{shivaram_cs747_l09}{misc}{}
       \name{author}{1}{}{%
@@ -57,16 +95,39 @@
       \strng{authorbibnamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
       \strng{authornamehash}{d5a8e608f744dc333340fb3ffc2fd2e5}
       \strng{authorfullhash}{d5a8e608f744dc333340fb3ffc2fd2e5}
+      \field{extraname}{2}
       \field{sortinit}{K}
       \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradate}{2}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.cse.iitb.ac.in/~shivaram/teaching/cs747-a2025/lectures/cs747a2022l09.pdf}}
       \field{note}{Accessed: 2025-09-30}
       \field{title}{Lecture 9: Reinforcement Learning / Dynamic Programming (CS747)}
       \field{year}{2022}
+      \verb{urlraw}
+      \verb https://www.cse.iitb.ac.in/~shivaram/teaching/cs747-a2025/lectures/cs747a2022l09.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.cse.iitb.ac.in/~shivaram/teaching/cs747-a2025/lectures/cs747a2022l09.pdf
+      \endverb
+    \endentry
+    \entry{Wikipedia_MonotoneConvergenceTheorem}{misc}{}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labeltitlesource}{title}
+      \field{note}{Accessed: 2025-10-03}
+      \field{title}{MCT}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://en.wikipedia.org/wiki/Monotone_convergence_theorem
+      \endverb
+      \verb{url}
+      \verb https://en.wikipedia.org/wiki/Monotone_convergence_theorem
+      \endverb
     \endentry
     \entry{MukherjeeKalyanakrishnan2025}{article}{}
       \name{author}{2}{}{%

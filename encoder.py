@@ -124,7 +124,7 @@ class Encoder():
             for start, action, end, prob, reward in transitions:
                 f.write(f"transition {dictionary_of_numbers_to_states[start]} {action} {dictionary_of_numbers_to_states[end]} {reward} {prob}\n")
             f.write("mdptype episodic\n")
-            f.write("discount 0.99999999999999999\n")
+            f.write("discount 1\n")
         # numbers_to_val={}
         # for number in dictionary_of_numbers_to_states.keys():
         #     val=0

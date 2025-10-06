@@ -8,7 +8,7 @@ from collections import defaultdict
 parser=argparse.ArgumentParser()
 
 parser.add_argument('--mdp', type=str)
-parser.add_argument('--algorithm', type=str, default="hpi")
+parser.add_argument('--algorithm', type=str, default="lp")
 parser.add_argument('--policy', type=str, default="")
 args=parser.parse_args()
 
@@ -27,7 +27,7 @@ class MDP:
                 print(f"{self.optimal_value[i]:.8f} {self.optimal_policy[i]}")
         else:
             policy=self.read_policy(policy_file)
-            values=self.return_values(policy)
+            values=self.return_values(policy, np.zeros(self.n))
             for i in range(self.n):
                 print(f"{values[i]:.8f} {policy[i]}")
 
@@ -87,9 +87,12 @@ class MDP:
     #     values, info=gmres(A, b, rtol=1e-6)
     #     return values
 
-    def return_values_linear_programming(self, policy):
+    def return_values_linear_programming(self, policy, old_values=None):
         model=pl.LpProblem("Policy_Evaluation", pl.LpMinimize)
         values=[pl.LpVariable(f"v_{i}") for i in range(self.n)]
+        if old_values is not None:
+            for i in range(self.n):
+                model+=values[i]>=old_values[i]
         for state in range(self.n):
             action=policy[state]
             if state in self.end_states:
@@ -101,8 +104,7 @@ class MDP:
         # print("Done")
         return [pl.value(var) for var in values]
 
-    def return_values(self, policy, threshold=1e-8):
-        old_values=np.zeros(self.n)
+    def return_values(self, policy, old_values, threshold=1e-8):
         while True:
             new_values=np.zeros(self.n)
             for state in range(self.n):
@@ -119,17 +121,13 @@ class MDP:
     def hpi(self):
         # https://arxiv.org/pdf/2505.00795, https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf
         old_policy=np.zeros(self.n, dtype=int)
-        # old_policy1=np.zeros(self.n, dtype=int)
         counter=0
-        # prev_values=-np.inf*np.ones(self.n)
+        values=np.zeros(self.n)
         while True:
             new_policy=np.zeros(self.n, dtype=int)
-            # new_policy1=np.zeros(self.n, dtype=int)
-            # old_values=values
-            # values1=self.return_values(old_policy)
-            # values=self.return_values(old_policy)
+            values=self.return_values(old_policy, values)
             # values=self.return_values_numpy(old_policy)
-            values=self.return_values_linear_programming(old_policy)
+            # values=self.return_values_linear_programming(old_policy, values)
             # values1=self.return_values_linear_programming(old_policy1)
             # print(np.linalg.norm(np.abs(values-values1), np.inf), np.mean(values), np.mean(values1))
             # assert all(prev_values[i]<=values1[i] for i in range(self.n)), (prev_values, values1, old_policy1)
@@ -172,12 +170,12 @@ class MDP:
             #             new_policy1[state]=action
             #             break
             # print(new_policy)
-            print(counter)
             counter+=1
             if all(new_policy==old_policy):
                 break
             old_policy=new_policy
             # old_policy1=new_policy1
+        # print(counter)
         # values=self.return_values(new_policy, threshold=1e-12)
         # print(values1, new_policy1)
         return (values, new_policy)
