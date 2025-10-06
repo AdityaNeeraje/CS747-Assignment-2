@@ -3,6 +3,7 @@ import argparse
 import pulp as pl
 import numpy as np
 from collections import defaultdict
+import json
 
 parser=argparse.ArgumentParser()
 NUM_CARDS=13
@@ -117,6 +118,8 @@ class Encoder():
         #         dictionary_of_numbers_to_states[new_state]=counter
         #         counter+=1
         # print(dictionary_of_numbers_to_states)
+        # with open("dictionary.json", "w") as f:
+        #     json.dump(dictionary_of_numbers_to_states, f, indent=4)
         with sys.stdout as f:
             f.write(f"numStates {len(dictionary_of_numbers_to_states)}\n")
             f.write(f"numActions {self.num_actions}\n")

@@ -25,7 +25,7 @@
 #         assert P[val][1]==key
 
 import subprocess
-i=2
+i=1
 
 subprocess.run(["python3", "encoder.py", "--game_config", f"./data/gameconfig/gameconfig_{i}.txt"], stdout=open("testing_encoder.txt", "w"))
 subprocess.run(
