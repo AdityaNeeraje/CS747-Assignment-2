@@ -47,6 +47,42 @@
       \verb https://github.com/antonio-f/Dynamic-Programming/blob/master/Dynamic-Programming/algorithms.pdf
       \endverb
     \endentry
+    \entry{Grand-ClémentPetrik2023}{misc}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=568b5eb786466fb83f5b6ad42d6086bd}{%
+           family={Grand-Clément},
+           familyi={G\bibinithyphendelim C\bibinitperiod},
+           given={Julien},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3f106c7d7e166044d05a53508bb86640}{%
+           family={Petrik},
+           familyi={P\bibinitperiod},
+           given={Marek},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{aec9f1b897260d0aed34c91f10b451c3}
+      \strng{fullhash}{aec9f1b897260d0aed34c91f10b451c3}
+      \strng{bibnamehash}{aec9f1b897260d0aed34c91f10b451c3}
+      \strng{authorbibnamehash}{aec9f1b897260d0aed34c91f10b451c3}
+      \strng{authornamehash}{aec9f1b897260d0aed34c91f10b451c3}
+      \strng{authorfullhash}{aec9f1b897260d0aed34c91f10b451c3}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Reducing Blackwell and Average Optimality to Discounted MDPs via the Blackwell Discount Factor}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2302.00036
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2302.00036
+      \endverb
+    \endentry
     \entry{shivaram_cs747_l10}{misc}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=d5a8e608f744dc333340fb3ffc2fd2e5}{%
@@ -129,7 +165,7 @@
       \verb https://en.wikipedia.org/wiki/Monotone_convergence_theorem
       \endverb
     \endentry
-    \entry{MukherjeeKalyanakrishnan2025}{article}{}
+    \entry{MukherjeeKalyanakrishnan2025}{misc}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=6dd001d36cc7f8d928f9776a83634338}{%
            family={Mukherjee},

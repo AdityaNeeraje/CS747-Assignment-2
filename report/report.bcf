@@ -2367,6 +2367,7 @@
     <bcf:citekey order="3" intorder="1">shivaram_cs747_l10</bcf:citekey>
     <bcf:citekey order="4" intorder="1">Wikipedia_MonotoneConvergenceTheorem</bcf:citekey>
     <bcf:citekey order="5" intorder="1">shivaram_cs747_l09</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">Grand-ClémentPetrik2023</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

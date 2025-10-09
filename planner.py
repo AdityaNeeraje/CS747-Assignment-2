@@ -92,8 +92,8 @@ class MDP:
         old_policy=np.zeros(self.n, dtype=int)
         counter=0
         values=np.zeros(self.n)
-        gamma=self.gamma if self.gamma<1 else 1-1e-8
-        # gamma=self.gamma
+        # gamma=self.gamma if self.gamma<1 else 1-1e-8
+        gamma=self.gamma
         while True:
             new_policy=np.zeros(self.n, dtype=int)
             values=self.return_values(old_policy, values, gamma)
@@ -135,9 +135,12 @@ class MDP:
         model=pl.LpProblem("MDP", pl.LpMinimize)
         values=[pl.LpVariable(f"v_{i}") for i in range(self.n)]
         gamma=self.gamma if self.gamma<1 else 1-1e-8
+        # gamma=self.gamma
         for state in range(self.n):
             for action in range(self.num_actions): 
                 model+=values[state]>=pl.lpSum([prob*(reward+gamma*values[next_state]) for next_state, prob, reward in self.transitions[state][action]])
+            if state in self.end_states:
+                model+=values[state]==0
         model+=pl.lpSum(values)
         model.solve(pl.PULP_CBC_CMD(msg=False))
         optimal_policy=self.retrieve_best_policy([pl.value(var) for var in values])
