@@ -134,8 +134,8 @@ class MDP:
     def lp(self):
         model=pl.LpProblem("MDP", pl.LpMinimize)
         values=[pl.LpVariable(f"v_{i}") for i in range(self.n)]
-        gamma=self.gamma if self.gamma<1 else 1-1e-8
-        # gamma=self.gamma
+        # gamma=self.gamma if self.gamma<1 else 1-1e-8
+        gamma=self.gamma
         for state in range(self.n):
             for action in range(self.num_actions): 
                 model+=values[state]>=pl.lpSum([prob*(reward+gamma*values[next_state]) for next_state, prob, reward in self.transitions[state][action]])
