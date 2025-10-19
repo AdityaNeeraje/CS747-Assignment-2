@@ -83,9 +83,8 @@ class Encoder():
             dictionary_of_numbers_to_states[state.numeric_val]=counter
             counter+=1
             num_transitions=2*NUM_CARDS-sum(state.full_val)
-            transitions.append((state.numeric_val, 1, -1, 1.0, 0))
-            state_0_actions=defaultdict(lambda: [0, -1])
-            curr_state_val=val+self.compute_bonus(state.full_val)
+            transitions.append((state.numeric_val, 1, -1, 1.0, val+self.compute_bonus(state.full_val)))
+            state_0_actions=defaultdict(int)
             for i in range(NUM_CARDS):
                 if state.full_val[i]==2:
                     continue
@@ -93,18 +92,13 @@ class Encoder():
                 new_val=val+(i+1)
                 if new_val>=self.threshold:
                     new_number=-1
-                state_0_actions[new_number][0]+=(2-state.full_val[i])
-                if new_number==-1:
-                    state_0_actions[new_number][1]=0
-                else:
-                    if state_0_actions[new_number][1]==-1:
-                        state_0_actions[new_number][1]=new_val+self.compute_bonus(state.full_val[:i]+[1]+state.full_val[i+1:])
+                state_0_actions[new_number]+=(2-state.full_val[i])
             for new_number, result in state_0_actions.items():
-                transitions.append((state.numeric_val, 0, new_number, result[0]/num_transitions, result[1]-curr_state_val))
+                transitions.append((state.numeric_val, 0, new_number, result/num_transitions, 0))
             for card_in_hand in range(NUM_CARDS):
                 if state.full_val[card_in_hand]==0:
                     continue
-                state_1_actions_for_this_card=defaultdict(lambda: [0, -1])
+                state_1_actions_for_this_card=defaultdict(int)
                 for card_picked in range(NUM_CARDS):
                     if state.full_val[card_picked]==2:
                         continue
@@ -113,17 +107,9 @@ class Encoder():
                     new_number=state.numeric_val+powers_of_3[card_picked]-powers_of_3[card_in_hand]
                     if new_val>=self.threshold:
                         new_number=-1
-                    state_1_actions_for_this_card[new_number][0]+=(2-state.full_val[card_picked])
-                    if new_number==-1:
-                        state_1_actions_for_this_card[new_number][1]=0
-                    else:
-                        new_deck_in_hand=state.full_val.copy()
-                        new_deck_in_hand[card_in_hand]-=1
-                        new_deck_in_hand[card_picked]+=1
-                        if state_1_actions_for_this_card[new_number][1]==-1:
-                            state_1_actions_for_this_card[new_number][1]=new_val+self.compute_bonus(new_deck_in_hand)
+                    state_1_actions_for_this_card[new_number]+=(2-state.full_val[card_picked])
                 for new_number, result in state_1_actions_for_this_card.items():
-                    transitions.append((state.numeric_val, card_in_hand+2, new_number, result[0]/num_transitions, result[1]-curr_state_val))
+                    transitions.append((state.numeric_val, card_in_hand+2, new_number, result/num_transitions, 0))
         # for old_state, action, new_state, prob, reward in transitions:
         #     if old_state not in dictionary_of_numbers_to_states:
         #         dictionary_of_numbers_to_states[old_state]=counter

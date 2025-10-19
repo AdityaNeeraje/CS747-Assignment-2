@@ -86,7 +86,6 @@ class VerifyOutputPlanner:
                 else:
                     flag_ok = 1
                     print("\tNot OK")
-            
 
 def run(gameconfig, test):
     cmd_encoder = "python3", "encoder.py", "--game_config", gameconfig
@@ -110,35 +109,38 @@ def run(gameconfig, test):
     os.remove('verify_attt_planner')
     return cmd_output
 
-
 def verifyOutput(output, solution):
-    with open("output.txt", "w") as f:  
-        f.write(output)
     outputs = [int(i) for i in output.split()]
     solutions = []
+
     with open(solution, 'r') as f:
         
         # format: Answer n1 n2 ...
         for line in f:
-            s = line.split()[0:1]
+            s = line.split()
             sol = [int(i) for i in s]
             solutions.append(sol)
+
     # check if output lies in sol
     flag_ok = 1
-    for i in range(len(outputs)):
-        if outputs[i] not in solutions[i]:
-            flag_ok = 0
-            print("Mistake: The output is not in the solution")
-            print("Output: ", outputs[i])
-            print("Solution: ", solutions[i])
-        else:
-            print("OK")
+    if len(outputs) != len(solutions):
+        flag_ok = 0
+        print("Mistake: Number of lines in decoder's output and solution file are different ")
+    else: 
+        for i in range(len(outputs)):
+            if outputs[i] not in solutions[i]:
+                flag_ok = 0
+                print("Mistake: The output is not in the solution")
+                print("Output: ", outputs[i])
+                print("Solution: ", solutions[i])
+            else:
+                print("OK")
 
     if flag_ok:
         print("All checks passed")
 
 if __name__ == "__main__":
-    parser.add_argument('--task', type = int, default=1)
+    parser.add_argument('--task', type = int, default=None)
     parser.add_argument("--algorithm",type=str,default="default")
     parser.add_argument("--pe",type=str,default="yes")
     args = parser.parse_args()
@@ -160,10 +162,18 @@ if __name__ == "__main__":
             verifyOutput(output, in_file_sol)
             i +=1
     else:
+        print("Running both tasks")
+        print("\n\n","-"*100)
+        print("TASK 1")
+        print("\n\n","-"*100)
         algo = VerifyOutputPlanner(args.algorithm,args.pe)
         if(flag_ok):
             print("THERE IS A MISTAKE in Task 1")
-        
+        print("\n\n","-"*100)
+        print("TASK 1 COMPLETED")
+        print("\n\n","-"*100)
+        print("TASK 2")
+        print("\n\n","-"*100)
         in_file_ls = ['data/gameconfig/gameconfig_' + str(i) + '.txt' for i in range(0, 5)]
         in_file_test_ls = ['data/test/test_' + str(i) + '.txt' for i in range(0, 5)]
         in_file_sol_ls = ['data/test/test_' + str(i) + '_solution.txt' for i in range(0, 5)]
@@ -174,6 +184,9 @@ if __name__ == "__main__":
             output = run(in_file, in_file_test)
             verifyOutput(output, in_file_sol)
             i +=1
+        print("\n\n","-"*100)
+        print("TASK 2 COMPLETED")  
+        print("\n\n","-"*100)
 
         
 
